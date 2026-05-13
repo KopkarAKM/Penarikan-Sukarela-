@@ -12,11 +12,21 @@
             background-color: #f1f5f9;
         }
         
+        #signature-pad {
+            border: 2px dashed #cbd5e1;
+            background-color: #ffffff;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* Penyesuaian Cetak Memaksa Gambar Muncul */
         @media print {
             body {
-                background-color: white;
+                background-color: white !important;
                 margin: 0;
                 padding: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             .no-print {
                 display: none !important;
@@ -52,13 +62,10 @@
                 font-size: 9pt;
                 margin: 0;
             }
-        }
-
-        #signature-pad {
-            border: 2px dashed #cbd5e1;
-            background-color: #fff;
-            cursor: crosshair;
-            touch-action: none;
+            img {
+                display: block !important;
+                max-width: 100% !important;
+            }
         }
     </style>
 </head>
@@ -66,9 +73,9 @@
 
     <div class="no-print max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden mb-10">
         <div class="bg-green-700 p-6 text-white text-center">
-            <img src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo Koperasi" class="h-16 mx-auto mb-3 object-contain bg-white rounded-lg p-1">
+            <img id="logoAtas" src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo Koperasi" class="h-16 mx-auto mb-3 object-contain bg-white rounded-lg p-1" crossorigin="anonymous">
             <h1 class="text-2xl font-bold">Koperasi Karyawan Adaro</h1>
-            <p class="text-green-100 mt-1">Sistem Penarikan Digital (TTD & Foto)</p>
+            <p class="text-green-100 mt-1">Sistem Penarikan Digital Terintegrasi</p>
         </div>
 
         <div class="p-6 md:p-8 space-y-8">
@@ -77,7 +84,7 @@
                 <h2 class="text-lg font-bold border-b pb-2 text-green-700">1. Data Anggota</h2>
                 <div class="space-y-2">
                     <label for="pilihNama" class="block font-medium text-slate-700">Cari Nama Anggota</label>
-                    <input type="text" id="pilihNama" list="listAnggota" onchange="isiOtomatis()" placeholder="Ketik untuk mencari nama..." class="w-full p-3 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500 outline-none">
+                    <input type="text" id="pilihNama" list="listAnggota" onchange="isiOtomatis()" placeholder="Ketik nama atau NIK..." class="w-full p-3 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500 outline-none">
                     <datalist id="listAnggota"></datalist>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
@@ -90,19 +97,19 @@
 
             <section class="space-y-4">
                 <h2 class="text-lg font-bold border-b pb-2 text-green-700">2. Data Rekening Tujuan</h2>
-                <p class="text-sm text-red-600 font-medium">Rekening tujuan wajib atas nama anggota yang bersangkutan.</p>
+                <p class="text-sm text-red-600 font-medium">Rekening tujuan wajib atas nama anggota.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                     <div>
                         <label class="block font-medium text-slate-700 mb-1">Nama Bank</label>
-                        <input type="text" id="bankManual" placeholder="Contoh: Bank Mandiri" class="w-full p-3 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500 outline-none">
+                        <input type="text" id="bankManual" placeholder="Contoh: Mandiri" class="w-full p-3 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500 outline-none">
                     </div>
                     <div>
                         <label class="block font-medium text-slate-700 mb-1">Nomor Rekening</label>
-                        <input type="text" id="rekeningManual" placeholder="Masukkan nomor rekening" class="w-full p-3 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500 outline-none font-mono">
+                        <input type="text" id="rekeningManual" placeholder="Nomor rekening" class="w-full p-3 border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-green-500 outline-none font-mono">
                     </div>
                     <div class="md:col-span-2">
-                        <label class="block font-medium text-slate-700 mb-1">Nama Pemilik Rekening (Sesuai KTP/Anggota)</label>
-                        <input type="text" id="namaRekening" readonly placeholder="Otomatis terisi dari data anggota" class="w-full p-3 bg-slate-100 border border-slate-200 rounded text-slate-700 font-bold">
+                        <label class="block font-medium text-slate-700 mb-1">Nama Pemilik Rekening</label>
+                        <input type="text" id="namaRekening" readonly placeholder="Otomatis" class="w-full p-3 bg-slate-100 border border-slate-200 rounded text-slate-700 font-bold">
                     </div>
                 </div>
             </section>
@@ -110,48 +117,42 @@
             <section class="space-y-4">
                 <h2 class="text-lg font-bold border-b pb-2 text-green-700">3. Nominal Penarikan</h2>
                 <div class="bg-green-50 p-4 rounded-xl border border-green-100">
-                    <input type="text" id="nominal" oninput="formatRupiah(this)" placeholder="Masukkan Jumlah Rp" class="w-full p-4 text-2xl font-bold text-green-700 border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+                    <input type="text" id="nominal" oninput="formatRupiah(this)" placeholder="Jumlah Rp" class="w-full p-4 text-2xl font-bold text-green-700 border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
                     <p id="terbilang" class="mt-2 text-sm font-bold text-green-800 italic">-</p>
                 </div>
             </section>
 
             <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="space-y-3">
-                    <h2 class="text-lg font-bold border-b pb-2 text-green-700">4. Tanda Tangan Langsung</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-green-700">4. Tanda Tangan</h2>
                     <canvas id="signature-pad" width="400" height="200" class="w-full rounded-lg"></canvas>
-                    <button onclick="clearSignature()" class="text-sm text-red-600 font-medium hover:underline">Hapus Tanda Tangan</button>
+                    <button onclick="clearSignature()" class="text-sm text-red-600 font-medium hover:underline">Hapus</button>
                 </div>
 
                 <div class="space-y-3">
-                    <h2 class="text-lg font-bold border-b pb-2 text-green-700">5. Foto Identitas / Wajah</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-green-700">5. Foto Identitas</h2>
                     <div class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-lg p-4 bg-slate-50 min-h-[200px]">
                         <input type="file" id="fotoInput" accept="image/*" capture="camera" class="hidden" onchange="previewFoto(this)">
                         <label for="fotoInput" id="labelFoto" class="cursor-pointer text-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <span class="block mt-2 font-medium text-slate-600">Klik untuk Ambil Foto</span>
+                            <span class="block mt-2 font-medium text-slate-600 underline">Pilih atau Ambil Foto</span>
                         </label>
                         <img id="imgPreview" class="hidden max-h-40 rounded shadow-md mt-2">
                     </div>
                 </div>
             </section>
 
-            <button onclick="siapkanCetak()" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-6 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                Cetak Formulir Lengkap
+            <button id="btnProses" onclick="prosesSimpanDanCetak()" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-6 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                Simpan Data & Cetak Formulir
             </button>
-            <p id="pesanEror" class="text-red-500 text-center font-medium hidden">Mohon lengkapi semua data, tanda tangan, dan foto.</p>
+            <p id="pesanSistem" class="text-center font-medium hidden"></p>
 
         </div>
     </div>
 
     <div class="print-only hidden form-cetak">
         <div class="header">
-            <img src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo Koperasi" style="height: 70px; margin-bottom: 8px;">
+            <!-- Gunakan base64 atau path gambar langsung jika cross origin bermasalah -->
+            <img src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo Koperasi" style="height: 70px; margin-bottom: 8px; display: block; margin-left: auto; margin-right: auto;" crossorigin="anonymous">
             <h3>KOPERASI KARYAWAN ADARO KARYA MANDIRI</h3>
             <p>Badan Hukum Nomor: 2128/BH/IX Tanggal 31 Juli 1995</p>
             <p>Office: Jl. Jend. A. Yani Komp. Swadharma Jalur II Blok Mawar RT IV, Mabuun, Tabalong, Kalsel</p>
@@ -179,15 +180,15 @@
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-top: 30px;">
             <div style="width: 45%; text-align: center;">
                 <p>Foto Anggota/ID:</p>
-                <div style="border: 1px solid #ccc; height: 120px; width: 160px; margin: 10px auto; overflow: hidden;">
-                    <img id="c-foto" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="border: 1px solid #ccc; height: 120px; width: 160px; margin: 10px auto; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img id="c-foto" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                 </div>
             </div>
             <div style="width: 45%; text-align: center;">
                 <p id="c-tanggal"></p>
                 <p>Tanda tangan Pemohon:</p>
-                <div style="height: 100px; width: 200px; margin: 5px auto;">
-                    <img id="c-ttd" style="width: 100%; height: 100%; object-fit: contain;">
+                <div style="height: 100px; width: 200px; margin: 5px auto; display: flex; align-items: center; justify-content: center;">
+                    <img id="c-ttd" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                 </div>
                 <p style="font-weight: bold; text-decoration: underline; margin-top: 5px;" id="c-ttd-nama"></p>
             </div>
@@ -209,6 +210,11 @@
         const ctx = canvas.getContext('2d');
         let drawing = false;
 
+        function initCanvas() {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
         function getPos(e) {
             const rect = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -223,7 +229,7 @@
             const pos = getPos(e);
             ctx.lineWidth = 3;
             ctx.lineCap = 'round';
-            ctx.strokeStyle = '#000';
+            ctx.strokeStyle = '#000000';
             ctx.lineTo(pos.x, pos.y);
             ctx.stroke();
             ctx.beginPath();
@@ -234,17 +240,16 @@
         canvas.addEventListener('mousedown', startDrawing);
         canvas.addEventListener('mousemove', draw);
         canvas.addEventListener('mouseup', stopDrawing);
-        canvas.addEventListener('touchstart', startDrawing);
-        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchstart', startDrawing, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
         canvas.addEventListener('touchend', stopDrawing);
 
         function clearSignature() {
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            initCanvas();
         }
 
         window.onload = async function() {
-            clearSignature();
+            initCanvas();
             const hariIni = new Date();
             document.getElementById('c-tanggal').innerText = "Tanjung, " + hariIni.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
 
@@ -259,9 +264,7 @@
                     datalist.appendChild(opt);
                 });
             } catch (error) {
-                const pesanEror = document.getElementById('pesanEror');
-                pesanEror.innerText = "Koneksi database gagal. Periksa URL GAS Anda.";
-                pesanEror.classList.remove('hidden');
+                tampilkanPesan("Gagal mengambil data dari server.", "merah");
             }
         };
 
@@ -318,22 +321,54 @@
             return angkaKeKata(Math.floor(n / 1000000)) + " juta " + angkaKeKata(n % 1000000);
         }
 
-        function siapkanCetak() {
+        function tampilkanPesan(teks, warna) {
+            const el = document.getElementById('pesanSistem');
+            el.innerText = teks;
+            el.className = `text-center font-medium mt-4 ${warna === 'merah' ? 'text-red-600' : 'text-blue-600'}`;
+            el.classList.remove('hidden');
+        }
+
+        async function prosesSimpanDanCetak() {
             const inputVal = document.getElementById('pilihNama').value;
             const data = databaseAnggota.find(a => (a.nama + " - " + a.nik) === inputVal);
             const bank = document.getElementById('bankManual').value;
             const rekening = document.getElementById('rekeningManual').value;
             const nominal = document.getElementById('nominal').value;
             const fotoElement = document.getElementById('imgPreview');
-            const foto = fotoElement.src;
-            const ttd = canvas.toDataURL();
-
+            
             if (!data || !nominal || !bank || !rekening || fotoElement.classList.contains('hidden')) {
-                document.getElementById('pesanEror').classList.remove('hidden');
+                tampilkanPesan("Mohon lengkapi semua data, tanda tangan, dan foto.", "merah");
                 return;
             }
             
-            document.getElementById('pesanEror').classList.add('hidden');
+            tampilkanPesan("Menyimpan data ke server...", "biru");
+            document.getElementById('btnProses').disabled = true;
+
+            // Siapkan data untuk dikirim
+            const formData = new URLSearchParams();
+            formData.append('nama', data.nama);
+            formData.append('nik', data.nik);
+            formData.append('bank', bank);
+            formData.append('rekening', rekening);
+            formData.append('nominal', nominal);
+
+            // Kirim ke Google Sheets
+            try {
+                await fetch(webAppUrl, {
+                    method: 'POST',
+                    mode: 'no-cors', // Mencegah error CORS
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: formData
+                });
+            } catch(e) {
+                console.log("Post process finished.");
+            }
+
+            // Pindah data ke layout cetak
+            const foto = fotoElement.src;
+            const ttd = canvas.toDataURL("image/png");
 
             document.getElementById('c-nama').innerText = data.nama;
             document.getElementById('c-nik-no').innerText = data.nik + " / " + data.no_anggota;
@@ -342,16 +377,19 @@
             document.getElementById('c-bank').innerText = bank;
             document.getElementById('c-rekening').innerText = rekening;
             document.getElementById('c-namarek').innerText = data.nama;
-            
             document.getElementById('c-nominal').innerText = "Rp " + nominal + ",-";
             document.getElementById('c-terbilang').innerText = document.getElementById('terbilang').innerText.replace(/[()]/g, '');
             document.getElementById('c-foto').src = foto;
             document.getElementById('c-ttd').src = ttd;
             document.getElementById('c-ttd-nama').innerText = data.nama;
 
+            tampilkanPesan("", "");
+            document.getElementById('btnProses').disabled = false;
+
+            // Jeda 1 detik memastikan gambar ter-render di DOM sebelum print dipanggil
             setTimeout(function() {
                 window.print();
-            }, 500);
+            }, 1000);
         }
     </script>
 </body>
