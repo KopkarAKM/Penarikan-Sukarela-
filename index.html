@@ -66,6 +66,7 @@
 
     <div class="no-print max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden mb-10">
         <div class="bg-green-700 p-6 text-white text-center">
+            <img src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo Koperasi" class="h-16 mx-auto mb-3 object-contain bg-white rounded-lg p-1">
             <h1 class="text-2xl font-bold">Koperasi Karyawan Adaro</h1>
             <p class="text-green-100 mt-1">Sistem Penarikan Digital (TTD & Foto)</p>
         </div>
@@ -150,6 +151,7 @@
 
     <div class="print-only hidden form-cetak">
         <div class="header">
+            <img src="https://i.ibb.co.com/WvTwLMn5/image-1.png" alt="Logo Koperasi" style="height: 70px; margin-bottom: 8px;">
             <h3>KOPERASI KARYAWAN ADARO KARYA MANDIRI</h3>
             <p>Badan Hukum Nomor: 2128/BH/IX Tanggal 31 Juli 1995</p>
             <p>Office: Jl. Jend. A. Yani Komp. Swadharma Jalur II Blok Mawar RT IV, Mabuun, Tabalong, Kalsel</p>
@@ -237,10 +239,12 @@
         canvas.addEventListener('touchend', stopDrawing);
 
         function clearSignature() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
         window.onload = async function() {
+            clearSignature();
             const hariIni = new Date();
             document.getElementById('c-tanggal').innerText = "Tanjung, " + hariIni.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
 
@@ -345,7 +349,9 @@
             document.getElementById('c-ttd').src = ttd;
             document.getElementById('c-ttd-nama').innerText = data.nama;
 
-            window.print();
+            setTimeout(function() {
+                window.print();
+            }, 500);
         }
     </script>
 </body>
