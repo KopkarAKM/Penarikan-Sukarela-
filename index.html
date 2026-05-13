@@ -386,9 +386,16 @@
             tampilkanPesan("", "");
             document.getElementById('btnProses').disabled = false;
 
+            // Ubah judul halaman khusus untuk nama file PDF
+            const judulAsli = document.title;
+            const tglCetak = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+            document.title = `penarikan sukarela ${data.nama} ${tglCetak}`;
+
             // Jeda 1 detik memastikan gambar ter-render di DOM sebelum print dipanggil
             setTimeout(function() {
                 window.print();
+                // Kembalikan judul asli setelah selesai mencetak
+                setTimeout(function() { document.title = judulAsli; }, 1000);
             }, 1000);
         }
     </script>
